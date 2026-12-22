@@ -1,0 +1,15 @@
+# Archivos generados / locales
+backend/target/
+backend/data/
+node_modules/
+dist/
+.angular/
+*.log
+.idea/
+.vscode/
+
+# App de escritorio
+backend/src/main/resources/static/
+desktop/resources/backend/
+desktop/resources/jre/
+desktop/dist/

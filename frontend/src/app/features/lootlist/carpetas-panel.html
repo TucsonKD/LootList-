@@ -1,0 +1,39 @@
+@if (abierto()) {
+  <div class="scrim" (click)="cerrar.emit()"></div>
+}
+
+<aside class="panel" aria-label="Carpetas" [class.abierto]="abierto()"
+       [attr.inert]="abierto() ? null : ''" (keydown.escape)="cerrar.emit()">
+  <div class="cabecera">
+    <h2>📁 Carpetas</h2>
+    <button type="button" class="btn-icono" aria-label="Cerrar carpetas" (click)="cerrar.emit()">☰</button>
+  </div>
+
+  @for (c of store.carpetas(); track c.id) {
+    <div class="carpeta" [class.activa]="c.id === store.carpetaId()"
+         [style.background]="c.color" [style.color]="textoSobre(c.color)">
+      <button type="button" class="abrir" (click)="abrir(c.id)"
+              [attr.aria-current]="c.id === store.carpetaId() ? 'true' : null">
+        <strong class="nombre">{{ c.nombre }}</strong>
+        <span class="datos">
+          Total: {{ c.total | currency:'ARS':'symbol-narrow':'1.0-2' }}<br>
+          Items: {{ c.items }}
+        </span>
+      </button>
+      <button type="button" class="borrar" title="Borrar carpeta"
+              [attr.aria-label]="'Borrar carpeta ' + c.nombre"
+              [disabled]="store.carpetas().length <= 1" (click)="borrar(c)">🗑</button>
+    </div>
+  }
+
+  @if (errores.mensaje()) {
+    <div class="error-banner" role="alert" (click)="errores.limpiar()">{{ errores.mensaje() }}</div>
+  }
+
+  <form class="nueva" [formGroup]="form" (ngSubmit)="crear()">
+    <input class="control" type="text" formControlName="nombre" maxlength="60"
+           placeholder="Nombre de la carpeta" aria-label="Nombre de la nueva carpeta">
+    <input type="color" formControlName="color" aria-label="Color de la carpeta">
+    <button type="submit" class="btn-agregar">Crear</button>
+  </form>
+</aside>

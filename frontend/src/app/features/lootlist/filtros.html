@@ -1,0 +1,32 @@
+<section class="filtros" aria-label="Buscar y filtrar items">
+  <div class="buscador">
+    <label class="sr" for="buscar">Buscar items</label>
+    <input id="buscar" class="control" type="search" autocomplete="off"
+           placeholder="Buscar por nombre, descripción o tienda…"
+           [value]="store.busqueda()" (input)="alEscribir($event)" (keydown.escape)="store.busqueda.set('')">
+    @if (store.busqueda()) {
+      <button type="button" class="btn-mini" aria-label="Borrar búsqueda" (click)="store.busqueda.set('')">✕</button>
+    }
+  </div>
+
+  <div class="chips" role="group" aria-label="Filtrar por urgencia">
+    @for (u of urgencias; track u) {
+      <button type="button" class="chip" [class.activo]="store.urgenciasElegidas().includes(u)"
+              [attr.aria-pressed]="store.urgenciasElegidas().includes(u)" (click)="store.alternarUrgencia(u)">
+        <span [class]="'punto ' + u" aria-hidden="true"></span>
+        {{ etiquetas[u] }}
+        <span class="cuenta">{{ store.conteos()[u] }}</span>
+      </button>
+    }
+  </div>
+
+  <p class="resumen" role="status" aria-live="polite">
+    @if (store.hayFiltros()) {
+      Mostrando {{ store.visibles().length }} de {{ store.productos().length }} items ·
+      Total {{ store.totalVisible() | currency:'ARS':'symbol-narrow':'1.0-2' }}
+      <button type="button" class="btn-texto" (click)="store.limpiarFiltros()">Limpiar filtros</button>
+    } @else {
+      {{ store.productos().length }} {{ store.productos().length === 1 ? 'item' : 'items' }}
+    }
+  </p>
+</section>

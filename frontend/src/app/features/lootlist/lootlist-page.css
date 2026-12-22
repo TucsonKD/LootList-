@@ -1,0 +1,26 @@
+:host { display: block; }
+
+/* Columnas compartidas entre el encabezado y cada fila (la fila las hereda). */
+.lista {
+  --fila-columnas: 44px 36px minmax(150px, 1.2fr) 120px minmax(160px, 1.6fr) 160px 44px;
+  display: flex; flex-direction: column; gap: 12px; max-width: 1320px; margin: 0 auto; padding: 16px;
+}
+.encabezado {
+  display: grid; gap: 14px; padding: 4px 12px; font-weight: 800; color: var(--ink);
+  grid-template-columns: var(--fila-columnas);
+  grid-template-areas: "sem sem nombre precio desc foto foto";
+}
+.h-sem { grid-area: sem; }
+.h-nombre { grid-area: nombre; }
+.h-precio { grid-area: precio; }
+.h-desc { grid-area: desc; }
+.h-foto { grid-area: foto; }
+
+.vacio {
+  margin: 40px auto; padding: 16px 20px; max-width: 460px; text-align: center;
+  background: var(--card); color: var(--ink); border: 3px dashed var(--line); border-radius: 16px; font-weight: 600;
+}
+
+@media (max-width: 860px) { .encabezado { display: none; } }
+
+.sin-coincidencias { display: block; margin: 8px auto 0; align-self: auto; }

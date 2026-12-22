@@ -1,0 +1,83 @@
+<dialog #dialogo aria-labelledby="titulo-form" (cancel)="alCancelarNativo($event)" (click)="alHacerClic($event)">
+  <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+    <h2 id="titulo-form">{{ producto().id ? 'Editar item' : 'Agregar item' }}</h2>
+
+    <label>Nombre
+      <input class="control" type="text" formControlName="nombre" maxlength="120" autofocus>
+      @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+        <span class="campo-error">
+          @if (form.controls.nombre.hasError('required')) { El nombre es obligatorio. }
+          @else { Máximo 120 caracteres. }
+        </span>
+      }
+    </label>
+
+    <label>Precio estimado
+      <input class="control" type="number" formControlName="precioEstimado" min="0" step="0.01" inputmode="decimal">
+      @if (form.controls.precioEstimado.touched && form.controls.precioEstimado.invalid) {
+        <span class="campo-error">
+          @if (form.controls.precioEstimado.hasError('required')) { Ingresá un precio (podés poner 0). }
+          @else if (form.controls.precioEstimado.hasError('min')) { El precio no puede ser negativo. }
+          @else { Hasta 2 decimales. }
+        </span>
+      }
+    </label>
+
+    <fieldset class="urgencia">
+      <legend>Urgencia</legend>
+      <div class="opciones">
+        @for (u of urgencias; track u) {
+          <label class="opcion" [title]="etiquetas[u]">
+            <input type="radio" formControlName="urgencia" [value]="u">
+            <span [class]="'punto ' + u"></span>
+            <span class="sr">{{ etiquetas[u] }}</span>
+          </label>
+        }
+        <span class="etiqueta-urgencia">{{ etiquetas[form.controls.urgencia.value] }}</span>
+      </div>
+    </fieldset>
+
+    <fieldset class="links">
+      <legend>Links de compra</legend>
+      @for (ctrl of links.controls; track ctrl; let i = $index) {
+        <div class="link-fila">
+          <input class="control" type="text" [formControl]="ctrl" placeholder="https://…"
+                 [attr.aria-label]="'Link de compra ' + (i + 1)">
+          <button type="button" class="btn-mini" [attr.aria-label]="'Quitar link ' + (i + 1)" (click)="quitarLink(i)">✕</button>
+        </div>
+        @if (ctrl.touched && ctrl.invalid) {
+          <span class="campo-error">
+            @if (ctrl.hasError('url')) { El link no puede tener espacios. } @else { Máximo 1000 caracteres. }
+          </span>
+        }
+      }
+      <button type="button" class="btn-texto" (click)="agregarLink()">+ Agregar otro link</button>
+    </fieldset>
+
+    <label>Descripción
+      <textarea class="control" formControlName="descripcion" rows="3"></textarea>
+      @if (form.controls.descripcion.touched && form.controls.descripcion.invalid) {
+        <span class="campo-error">Máximo 2000 caracteres.</span>
+      }
+    </label>
+
+    <div class="foto">
+      <label for="archivo-foto">Foto</label>
+      @if (previa(); as f) {
+        <img class="previa" [src]="f" alt="Vista previa de la foto">
+        <button type="button" class="btn-texto" (click)="quitarFoto()">Quitar foto</button>
+      }
+      <input id="archivo-foto" type="file" accept="image/*" (change)="elegirFoto($event)">
+      @if (errorFoto()) {
+        <span class="campo-error" role="alert">{{ errorFoto() }}</span>
+      }
+    </div>
+
+    <div class="acciones">
+      <button type="button" class="btn-secundario" (click)="cancelar.emit()">Cancelar</button>
+      <button type="submit" class="btn-agregar" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : 'Guardar item' }}
+      </button>
+    </div>
+  </form>
+</dialog>

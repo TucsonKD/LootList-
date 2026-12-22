@@ -1,0 +1,52 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend (mvn test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Pruebas del backend
+        run: mvn -B test
+        working-directory: backend
+
+  frontend:
+    name: Frontend (ng test y build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - name: Pruebas del frontend
+        run: npx ng test --watch=false
+        working-directory: frontend
+      - name: Build de producción
+        run: npm run build
+        working-directory: frontend
+
+  escritorio:
+    name: Lanzador de escritorio (node --test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pruebas del lanzador
+        run: node --test "test/*.test.js"
+        working-directory: desktop

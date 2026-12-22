@@ -1,0 +1,44 @@
+<div class="app" [class.oscuro]="tema.oscuro()" [style.--carpeta]="carpetas.actual()?.color ?? '#7dd3fc'">
+
+  <app-carpetas-panel [abierto]="menuAbierto()" (cerrar)="menuAbierto.set(false)" />
+  <app-barra (menu)="menuAbierto.set(true)" (agregar)="nuevo()" />
+
+  @if (errores.mensaje() && !menuAbierto()) {
+    <div class="error-banner" role="alert" (click)="errores.limpiar()">
+      {{ errores.mensaje() }} (tocá para cerrar)
+    </div>
+  }
+
+  <main class="lista">
+    @if (productos.productos().length > 0) {
+      <app-filtros />
+    }
+
+    <div class="encabezado" aria-hidden="true">
+      <span class="h-sem">Urgencia</span>
+      <span class="h-nombre">Nombre y links de compra</span>
+      <span class="h-precio">Precio estimado</span>
+      <span class="h-desc">Descripción</span>
+      <span class="h-foto">Foto</span>
+    </div>
+
+    @for (p of productos.visibles(); track p.id) {
+      <app-producto-fila [producto]="p" (editar)="editar($event)" (eliminar)="eliminar($event)" />
+    } @empty {
+      @if (productos.cargando()) {
+        <p class="vacio" role="status">Cargando…</p>
+      } @else if (productos.productos().length === 0) {
+        <p class="vacio">Esta carpeta está vacía. Tocá “Agregar item” para sumar tu primer producto.</p>
+      } @else {
+        <p class="vacio" role="status">
+          Ningún item coincide con tu búsqueda.
+          <button type="button" class="btn-texto sin-coincidencias" (click)="productos.limpiarFiltros()">Limpiar filtros</button>
+        </p>
+      }
+    }
+  </main>
+
+  @if (draft(); as d) {
+    <app-producto-form [producto]="d" [guardando]="guardando()" (guardar)="guardar($event)" (cancelar)="draft.set(null)" />
+  }
+</div>

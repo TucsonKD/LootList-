@@ -1,0 +1,45 @@
+<div class="pantalla">
+  <form class="tarjeta" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+    <h1 class="logo">LOOTLIST! 🛒</h1>
+    <p class="sub">
+      {{ modo() === 'login' ? 'Entrá para ver tus listas de compras.' : 'Creá tu cuenta para empezar tus listas.' }}
+    </p>
+
+    @if (aviso()) {
+      <div class="aviso" role="status">{{ aviso() }}</div>
+    }
+
+    <label>Usuario
+      <input class="control" type="text" formControlName="username" maxlength="30" autocomplete="username">
+      @if (form.controls.username.touched && form.controls.username.invalid) {
+        <span class="campo-error">
+          @if (form.controls.username.hasError('required')) { Ingresá tu usuario. }
+          @else if (form.controls.username.hasError('minlength')) { Mínimo 3 caracteres. }
+          @else { Solo letras, números, punto, guion y guion bajo. }
+        </span>
+      }
+    </label>
+
+    <label>Contraseña
+      <input class="control" type="password" formControlName="password" maxlength="72"
+             [attr.autocomplete]="modo() === 'login' ? 'current-password' : 'new-password'">
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <span class="campo-error">
+          @if (form.controls.password.hasError('required')) { Ingresá tu contraseña. }
+          @else { Mínimo 6 caracteres. }
+        </span>
+      }
+    </label>
+
+    @if (error()) {
+      <div class="error-api" role="alert">{{ error() }}</div>
+    }
+
+    <button class="btn-agregar entrar" type="submit" [disabled]="cargando()">
+      {{ modo() === 'login' ? 'Entrar' : 'Crear cuenta' }}
+    </button>
+    <button class="btn-texto" type="button" (click)="cambiarModo()">
+      {{ modo() === 'login' ? '¿No tenés cuenta? Registrate' : 'Ya tengo cuenta' }}
+    </button>
+  </form>
+</div>

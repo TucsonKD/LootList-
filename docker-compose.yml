@@ -1,0 +1,15 @@
+# MySQL para desarrollo (opcional): docker compose up -d
+# Coincide con los valores por defecto del perfil dev (root / root / base "lootlist").
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: lootlist
+    ports:
+      - "3306:3306"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci
+    volumes:
+      - lootlist-mysql:/var/lib/mysql
+volumes:
+  lootlist-mysql:

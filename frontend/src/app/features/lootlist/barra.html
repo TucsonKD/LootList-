@@ -1,0 +1,17 @@
+<header class="barra">
+  <button type="button" class="btn-icono" aria-label="Abrir carpetas" (click)="menu.emit()">☰</button>
+  <h1 class="logo">LOOTLIST! 🛒</h1>
+  <span class="carpeta-actual">{{ carpetas.actual()?.nombre }}</span>
+  <span class="espacio"></span>
+  <button type="button" class="btn-icono" (click)="tema.toggle()"
+          [attr.aria-label]="tema.oscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'">
+    {{ tema.oscuro() ? '☀️' : '🌙' }}
+  </button>
+  <button type="button" class="btn-agregar" (click)="agregar.emit()">
+    <span class="mas" aria-hidden="true">+</span> Agregar item
+  </button>
+  @if (!modo.local) {
+    <button type="button" class="btn-icono salir" (click)="auth.logout()"
+            [title]="'Sesión de ' + auth.usuario()">Salir</button>
+  }
+</header>

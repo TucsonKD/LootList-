@@ -1,0 +1,24 @@
+@let p = producto();
+<article class="fila">
+  <button class="btn-mini edit" type="button" title="Editar" aria-label="Editar" (click)="editar.emit(p)">✏️</button>
+  <span class="semaforo sem" [class]="'semaforo sem ' + p.urgencia" role="img"
+        [attr.aria-label]="'Urgencia: ' + etiquetas[p.urgencia]" [title]="etiquetas[p.urgencia]"></span>
+  <div class="nombre">
+    <h2>{{ p.nombre }}</h2>
+    <div class="links">
+      @for (l of p.links; track $index) {
+        <a [href]="l" target="_blank" rel="noopener noreferrer">{{ hostDe(l) }}</a>
+      }
+    </div>
+  </div>
+  <div class="precio">{{ p.precioEstimado | currency:'ARS':'symbol-narrow':'1.0-2' }}</div>
+  <p class="desc">{{ p.descripcion }}</p>
+  <div class="foto">
+    @if (p.fotoClave) {
+      <img [src]="urlDe(p.fotoClave)" [alt]="p.nombre" loading="lazy" decoding="async">
+    } @else {
+      <span>Sin foto</span>
+    }
+  </div>
+  <button class="btn-mini borrar" type="button" title="Eliminar" aria-label="Eliminar" (click)="eliminar.emit(p)">🗑</button>
+</article>

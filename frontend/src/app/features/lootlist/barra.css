@@ -1,0 +1,15 @@
+:host { display: block; position: sticky; top: 0; z-index: 5; }
+.barra {
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+  background: var(--card); color: var(--ink); border-bottom: 4px solid var(--line);
+}
+.carpeta-actual { font-weight: 600; opacity: .8; }
+.espacio { flex: 1; }
+.mas { font-size: 1.5rem; line-height: 1; }
+.salir { font-size: 1rem; font-weight: 600; }
+
+@media (max-width: 860px) {
+  .logo { font-size: 1.4rem; }
+  .carpeta-actual { display: none; }
+  .btn-agregar { padding: 8px 12px; }
+}

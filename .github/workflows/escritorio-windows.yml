@@ -1,0 +1,29 @@
+name: Instalador de Windows
+
+# Se ejecuta a mano (pestaña Actions > "Instalador de Windows" > Run workflow) o al publicar una etiqueta v*.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  instalador:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Construir el instalador
+        shell: pwsh
+        run: ./desktop/scripts/construir.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LOOTLIST-instalador-windows
+          path: desktop/dist/LOOTLIST-Setup-*.exe
+          if-no-files-found: error

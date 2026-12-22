@@ -1,0 +1,25 @@
+:host { display: block; }
+.filtros {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px;
+  background: var(--card); color: var(--ink); border: 3px solid var(--line); border-radius: 16px;
+}
+.buscador { flex: 1 1 260px; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.buscador .control { flex: 1; min-width: 0; }
+/* El botón ✕ propio reemplaza al nativo del navegador para que se vea igual en todos lados. */
+.buscador input::-webkit-search-cancel-button { display: none; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600;
+  background: var(--card); color: var(--ink); border: 3px solid var(--line); border-radius: 999px;
+}
+.chip.activo { background: var(--ink); color: var(--card); }
+.chip .punto { width: 14px; height: 14px; border-width: 2px; }
+.chip.activo .punto { border-color: var(--card); }
+.cuenta {
+  min-width: 1.4em; padding: 0 6px; text-align: center; font-size: .85rem; font-weight: 800;
+  border-radius: 999px; background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.resumen { flex: 1 1 100%; margin: 0; font-size: .95rem; font-weight: 600; }
+.resumen .btn-texto { margin-left: 8px; align-self: auto; }
